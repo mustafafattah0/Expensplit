@@ -6,6 +6,14 @@ Expensplit tracks shared expenses in Turkish lira. Groups can split a trip, a ho
 
 Run `docker compose up -d --build` in this folder. Visit http://127.0.0.1:8081/health and run `docker compose ps`. Use `PORT=8081 node demo.js` to send traffic from the Mac. Run `docker compose down` to stop the service while keeping the named volume.
 
+## Monitoring
+
+1. After Compose starts, check [Prometheus targets](http://localhost:9090/targets). Wait for expensplit to be UP. Prometheus scrapes app:4010 every five seconds.
+2. Open [Grafana](http://localhost:3000), sign in with the initial local administrator credentials and set a new password. Add Prometheus as the default data source with URL `http://prometheus:9090`. Save and test the connection.
+3. In Dashboards, choose Import and upload `expensplit-dashboard.json`. Use a 15-minute range and five-second refresh.
+4. After a baseline scrape, run `PORT=8081 node demo.js`. Wait for another scrape. Success should increase by 35 and invalid by 5. The timing panel shows a rolling one-minute mean in milliseconds and has gaps when no requests arrive.
+5. Use `docker compose logs app` to inspect the validation warnings. The Compose volumes retain the database and dashboard settings when services stop.
+
 ## GitHub Actions
 
 On push or manual dispatch, .github/workflows/ci.yml checks JavaScript syntax and assembles the application files, runs the tests and builds a Docker image tagged with the commit SHA on the runner.
