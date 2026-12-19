@@ -44,7 +44,19 @@ const files = new Map([
 ]);
 
 function log(level, message, fields) {
-  console.log(JSON.stringify({ time: new Date().toISOString(), level, message, ...fields }));
+  const line = JSON.stringify({ time: new Date().toISOString(), level, message, ...fields });
+  console.log(line);
+  if (!process.env.LOKI_URL) return;
+  const values = [[String(Date.now()) + '000000', line]];
+  fetch(process.env.LOKI_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ streams: [{ stream: { app: 'expensplit', level }, values }] }),
+    signal: AbortSignal.timeout(3000)
+  }).then(async response => {
+    await response.text();
+    if (!response.ok) console.error('Loki returned', response.status);
+  }).catch(error => console.error('Loki unavailable', error.message));
 }
 
 function metrics(stats) {

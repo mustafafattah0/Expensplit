@@ -14,6 +14,17 @@ Run `docker compose up -d --build` in this folder. Visit http://127.0.0.1:8081/h
 4. After a baseline scrape, run `PORT=8081 node demo.js`. Wait for another scrape. Success should increase by 35 and invalid by 5. The timing panel shows a rolling one-minute mean in milliseconds and has gaps when no requests arrive.
 5. Use `docker compose logs app` to inspect the validation warnings. The Compose volumes retain the database and dashboard settings when services stop.
 
+## Logging with Grafana Loki
+
+Compose starts Loki on the internal network and mounts grafana-loki.yml in Grafana to register **Expensplit Loki**. The Node server keeps its JSON console logs and sends a copy to Loki when LOKI_URL is set. Delivery is best effort. A failed log delivery does not fail a calculation.
+
+After the services have started, wait about 30 seconds. Run `PORT=8081 node demo.js`. In Grafana Explore choose **Expensplit Loki**, switch to Code and set the range to the last 15 minutes.
+
+- Search for calculations with `{app="expensplit"} |= "Trip calculated"`.
+- Filter warnings with `{app="expensplit", level="warning"}`.
+
+One demo adds 35 matching calculations and five validation warnings. Prior runs in the same time range add to these counts.
+
 ## GitHub Actions
 
 On push or manual dispatch, .github/workflows/ci.yml checks JavaScript syntax and assembles the application files, runs the tests and builds a Docker image tagged with the commit SHA on the runner.
