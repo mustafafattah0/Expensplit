@@ -1,0 +1,148 @@
+@font-face{font-family:DM;src:url(assets/dm-sans.ttf);font-weight:100 1000;font-display:swap}
+:root{font:16px/1.4 DM,sans-serif;color:#173334;background:#e9efed;--teal:#00796b;--mint:#e5f6f0;--line:#e6ebe8}
+*{box-sizing:border-box}
+body{margin:auto;max-width:500px;background:#f7f9f6;min-height:100dvh;box-shadow:0 0 40px #124a3910}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.brand,.person,.row,.transfer,.tripbar,header,nav,.check{display:flex;align-items:center;gap:8px}
+button{font-weight:650;font-size:14px;border:0;background:none;padding:0;min-height:40px;cursor:pointer;justify-content:center;border-radius:12px;transition:transform .15s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55}
+svg,b{flex-shrink:0}
+header,nav{background:white;z-index:1100;width:100%;max-width:500px}
+header{position:sticky;top:0;padding:11px 16px;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:820;letter-spacing:-1px;margin-right:auto}
+.brand img{width:32px}
+.soft,.link,.good{color:var(--teal)}
+.soft{background:var(--mint);padding:0 11px}
+.bare{min-width:34px}
+.primary,.outline{width:100%;padding:12px;font-size:16px;min-height:48px;margin-top:12px}
+.primary,.plus{background:var(--teal);color:white}
+.outline{border:1px solid #c9ddd7;color:var(--teal);background:white}
+main{padding:0 15px calc(115px + env(safe-area-inset-bottom))}
+main>div.row{margin:16px 3px 0}
+.tripbar{padding:8px 2px;gap:4px}
+.switch{font-size:17px;font-weight:750;letter-spacing:-.5px;text-align:left;overflow-wrap:anywhere}
+.tripbar .link{margin-left:auto;flex:none;gap:3px}
+.edit{width:32px;color:#567170;flex:none}
+h1,h2,p{margin:0;letter-spacing:-.035em}
+h1{font-size:32px;line-height:1.12}
+h2{font-size:19px}
+p,small,.sub{color:#617574;font-size:14px;font-weight:480;letter-spacing:0}
+p{margin:12px 0}
+small{display:block;font-size:13px}
+.hero,.photo{border-radius:20px;background:#fff1cf url(assets/aegean.png) 65% center/cover no-repeat}
+.hero{padding:20px 17px;min-height:143px;background-image:linear-gradient(90deg,#fff2d4 2%,#fff1d3b0 34%,transparent 60%),url(assets/aegean.png);display:grid;align-content:center;gap:6px}
+.hero h1{font-size:clamp(25px,8.4vw,37px);letter-spacing:-.045em;overflow-wrap:anywhere}
+.hero span,.hero small{font-size:14px;font-weight:620;color:#395653}
+.compact{min-height:105px;padding:12px 16px;background-size:100%,80% auto;background-position:right}
+.compact h1{font-size:26px}
+.photo{height:190px;background-position:85% center;margin-bottom:24px}
+.welcome{padding:16px 3px;text-align:center}
+.welcome h1{font-size:29px}
+.welcome p{font-size:16px;padding:0 12px;margin-bottom:25px}
+.welcome button,.link{margin-inline:auto}
+.row{justify-content:space-between}
+.row .link,.tripbar .link{margin-right:0}
+section{background:white;border-radius:19px;border:1px solid var(--line);padding:16px;margin:14px 0;box-shadow:0 2px 6px #274e3a04}
+section .row{margin-bottom:9px}
+.amounts{display:grid;grid-template-columns:1.35fr 1fr 1fr;align-items:center;text-align:right;gap:4px;padding:10px 0;overflow-wrap:anywhere}
+.amounts>div,.amounts>:first-child{text-align:left}
+.amounts small{margin-left:39px}
+.amounts strong{color:var(--teal)}
+.amounts+.amounts,.payment+.payment,details{border-top:1px solid var(--line)}
+.sub{padding:3px 0 8px;font-size:14px}
+.person{font-size:15px;font-weight:620;overflow-wrap:anywhere;min-width:0}
+.avatar,.category{display:grid;place-items:center;flex:none;font-style:normal;font-weight:720;width:31px;height:31px;border-radius:50%;line-height:1;font-size:14px;background:#ceeddf;color:#006951}
+.c1,.tolls{background:#ffe2ca;color:#a24b20}
+.c2,.food{background:#e7defd;color:#6545ad}
+.c3,.parking{background:#d9ebff;color:#2a6097}
+.transfer{gap:7px;margin:15px 0}
+.transfer svg{color:#67817d}
+.transfer b{margin-left:auto}
+.category{width:37px;height:37px;border-radius:12px}
+.payment{width:100%;text-align:left;padding:13px 0;border-radius:0}
+.payment strong,.payment b{font-size:15px}
+.grow{flex:1;overflow-wrap:anywhere}
+.payment small{margin-top:3px}
+nav{position:fixed;bottom:0;justify-content:space-around;border-top:1px solid var(--line);padding:9px 4px calc(8px + env(safe-area-inset-bottom));gap:2px;box-shadow:0 -6px 24px #092b2207}
+nav button{flex-direction:column;gap:4px;font-size:13px;color:#697b79;min-width:18%;min-height:50px}
+nav .active{color:var(--teal);font-weight:760}
+.transfer .person{flex:1}
+.transfer .person:nth-of-type(2){flex:1.3}
+.transfer b{max-width:36%;overflow-wrap:anywhere}
+.payment b{max-width:40%;overflow-wrap:anywhere}
+.payment,.transfer,.person{min-width:0}
+.hero h1{font-variant-numeric:tabular-nums}
+.hero{background-image:linear-gradient(90deg,#fff2d4 2%,#fff1d3eb 32%,transparent 67%),url(assets/aegean.png)}
+nav .plus{min-width:50px;border-radius:18px;box-shadow:0 4px 12px #00796b35}
+[hidden]{display:none!important}
+dialog{width:min(100%,500px);max-width:none;max-height:94dvh;position:fixed;bottom:0;top:auto;margin:0 auto;color:inherit;border:0;border-radius:23px 23px 0 0;padding:0;animation:rise .2s ease-out}
+@keyframes rise{from{transform:translateY(20px);opacity:.5}}
+dialog::backdrop{background:#102b2c72}
+body:has(dialog[open]){overflow:hidden}
+form{padding:18px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+form .primary{margin-top:0}
+form p{margin:0}
+label{font-size:14px;font-weight:640;display:grid;gap:5px;min-width:0}
+input,select,textarea{width:100%;min-width:0;display:block;border:1px solid #d1dcd8;border-radius:11px;padding:11px;background:white;font-size:16px;font-weight:500;min-height:46px}
+select{appearance:none;padding-right:30px;background:linear-gradient(45deg,transparent 50%,#506961 50%) right 16px center/6px 6px no-repeat,linear-gradient(135deg,#506961 50%,transparent 50%) right 10px center/6px 6px no-repeat}
+input[type=checkbox]{width:20px;min-height:20px}
+input[readonly]{font-size:17px;letter-spacing:.04em;text-align:center;font-weight:700}
+:focus-visible{outline:2px solid #228d79;outline-offset:2px}
+.pair,.entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.entry{grid-template-columns:1fr 75px 16px 30px;align-items:center;gap:6px;margin:8px 0}
+.danger,.bad,#error{color:#b43329}
+#error:empty{display:none}
+#loc{padding:10px 12px 2px;background:#f1f7f4;border-radius:12px}
+#loc button{margin:0}
+#map,.pinmap{border-radius:14px;height:320px;background:#dcebe7}
+.pinmap{height:220px}
+summary{padding:13px 0;cursor:pointer}
+summary b{float:right}
+aside:not(:empty){position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#153938;color:white;text-align:center;border-radius:14px;padding:13px;width:min(90%,390px);z-index:1200}
+@media(max-width:365px){header{padding:8px}.brand{font-size:18px}.brand img{width:26px}main{padding-inline:9px}section{padding:12px}.person,.amounts,.transfer{font-size:14px}.transfer{gap:4px}.transfer .avatar{width:23px;height:23px}nav button{min-width:0;font-size:12px}.tripbar .link{font-size:13px}}
+@media print{header,nav,button:not(.payment),aside{display:none!important}body{max-width:none}section,.payment,.transfer{break-inside:avoid}.hero{background:none}main{padding:0}}
+
+@keyframes welcome{from{transform:translateY(-4px);opacity:.5}}
+.greeting{margin:16px 3px 0;color:var(--teal);font-weight:650;animation:welcome .35s ease-out}
+.hero,.compact,.preview{background-image:linear-gradient(90deg,color-mix(in srgb,var(--mint) 76%,white),color-mix(in srgb,var(--mint) 85%,transparent) 28%,transparent 70%),var(--art);background-size:cover;background-position:65% center}
+.photo{background-image:var(--art)}
+.category,.avatar{background:var(--mint);color:var(--teal)}
+.c1,.electric,.tolls,.rent,.food{background:color-mix(in srgb,var(--mint) 55%,#ffe1c8);color:color-mix(in srgb,var(--teal) 55%,#a84008)}
+.c2,.water,.parking,.repair{background:color-mix(in srgb,var(--mint) 50%,#dfe5ff);color:color-mix(in srgb,var(--teal) 55%,#475aaa)}
+.c3,.groceries,.gas{background:color-mix(in srgb,var(--mint) 55%,#f7dafa);color:color-mix(in srgb,var(--teal) 60%,#873679)}
+.modes,.swatches,.toggle{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modes button{flex-direction:column;padding:14px 5px;border:1px solid var(--line)}
+.modes button[aria-pressed=true]{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+.swatches{grid-template-columns:repeat(6,1fr);margin:14px 0}
+.scene{grid-column:span 2;height:60px;background-size:cover;background-position:76% center}
+.swatches button[aria-pressed=true]{outline:2px solid var(--teal);outline-offset:2px}
+.preview{border-radius:16px;display:grid;gap:3px;padding:26px 16px}
+.preview b{font-size:26px}
+.upload{display:flex;align-items:center;justify-content:center;padding:12px;border-radius:12px;background:var(--mint);color:var(--teal);cursor:pointer}
+.toggle{grid-template-columns:1fr 1fr;background:#f1f4f2;padding:4px;border-radius:14px}
+.selected{background:white;color:var(--teal);box-shadow:0 1px 4px #1112}
+.ring{width:min(220px,75%);aspect-ratio:1;margin:26px auto;display:grid;place-items:center;border-radius:50%}
+.ring>div{border-radius:50%;background:white;width:76%;height:76%;display:grid;place-content:center;gap:3px;text-align:center}
+.legend{display:grid;grid-template-columns:10px 1fr auto auto;align-items:center;gap:10px;padding:11px 0;overflow-wrap:anywhere;font-size:15px}
+.legend+.legend{border-top:1px solid var(--line)}
+.legend i{width:10px;height:10px;border-radius:50%}
+.legend small{font-size:14px}
+.legend b{max-width:110px}
+body:has(.greeting) .tripbar{padding-top:1px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.gear{color:var(--teal)}
+.catrow,#parts label{display:flex;align-items:center;gap:10px;margin:10px 0}
+.catrow input,#parts input{margin:0;min-width:0;flex:1}
+.catrow input:disabled{opacity:.55;text-decoration:line-through}
+#parts span{width:47%;overflow-wrap:anywhere}
+#parts input{text-align:right}
+.multi{color:var(--teal)}
+#balance{font-size:15px}
+.bad{color:#ae382a}
+.payment .grow{min-width:0;overflow-wrap:anywhere}
+@media(max-width:380px){header{gap:3px;padding-inline:7px}header .soft{padding:0 7px}header .soft svg{display:none}}
+.pair.shared{grid-template-columns:1fr}
+
+#loc .row{flex-wrap:wrap}
